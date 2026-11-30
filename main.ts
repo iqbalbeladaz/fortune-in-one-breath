@@ -32,6 +32,11 @@ const length = [...TEXT].length;
 if (length < 1 || length > 80 || TEXT.trim().length === 0) {
   throw new Error(`entry text is ${length} characters, outside 1–80`);
 }
+// A fortune is one sentence on one slip: no line breaks, and it must end
+// with sentence-ending punctuation.
+if (/[\r\n]/.test(TEXT) || !/[.!?]$/.test(TEXT)) {
+  throw new Error("entry text is not a single sentence on one line");
+}
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, TEXT, "utf8");
